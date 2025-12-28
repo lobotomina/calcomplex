@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Complexidade</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-gradient min-vh-100 d-flex align-items-start pt-5">
+        <div class="container-custom">
+            <!-- Cabeçalho -->
+            <header class="text-center mb-4">
+                <h2 class="display-7 fw-bold text-dark">Calculadora de Complexidade</h2>
+            </header>
+
+            <!-- Formulário -->
+            <main>
+                <form id="calculadoraForm" class="needs-validation">
+                    <div class="row g-4">
+                        <!-- Coluna Esquerda -->
+                        <div class="col-lg-6">
+                            <div class="form-group mb-3">
+                                <label for="formato_processo" class="form-label">Origem do Processo</label>
+                                <select id="formato_processo" name="formato_processo" class="form-select">
+                                    <option value="0">Selecione a origem</option>
+                                    <option value="0">SEI MEC (0 pontos)</option>
+                                    <option value="3">Cópia em PDF (3 pontos)</option>
+                                    <option value="5">Processo físico digitalizado (5 pontos)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label for="paginas" class="form-label">Quantidade de Páginas</label>
+                                <select id="paginas" name="paginas" class="form-select">
+                                    <option value="0">Selecione o intervalo</option>
+                                    <option value="0">1 a 300 (0 pontos)</option>
+                                    <option value="1">301 a 500 (1 ponto)</option>
+                                    <option value="3">501 a 1000 (3 pontos)</option>
+                                    <option value="7">Acima de 1000 (7 pontos)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label for="envolvidos" class="form-label">Quantidade de Envolvidos</label>
+                                <select id="envolvidos" name="envolvidos" class="form-select">
+                                    <option value="0">Selecione o intervalo</option>
+                                    <option value="0">1 (0 pontos)</option>
+                                    <option value="1">2 (1 ponto)</option>
+                                    <option value="3">3 a 4 (3 pontos)</option>
+                                    <option value="5">Acima de 5 (5 pontos)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label for="testemunhas" class="form-label">Número de Testemunhas</label>
+                                <select id="testemunhas" name="testemunhas" class="form-select">
+                                    <option value="0">Selecione o intervalo</option>
+                                    <option value="0">Sem testemunhas (0 pontos)</option>
+                                    <option value="1">1 a 3 (1 ponto)</option>
+                                    <option value="3">4 a 5 (3 pontos)</option>
+                                    <option value="5">Mais de 5 (5 pontos)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label for="licitacao" class="form-label">Referente a licitação, contratos ou convênios?</label>
+                                <select id="licitacao" name="licitacao" class="form-select">
+                                    <option value="0">Selecione sim ou não</option>
+                                    <option value="0">Não (0 pontos)</option>
+                                    <option value="5">Sim (5 pontos)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label for="orcamento" class="form-label">Referente a orçamento público?</label>
+                                <select id="orcamento" name="orcamento" class="form-select">
+                                    <option value="0">Selecione sim ou não</option>
+                                    <option value="0">Não (0 pontos)</option>
+                                    <option value="5">Sim (5 pontos)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Coluna Direita -->
+                        <div class="col-lg-6">
+                            <div class="form-group mb-3">
+                                <label for="assedio" class="form-label">Referente a assédio moral ou sexual?</label>
+                                <select id="assedio" name="assedio" class="form-select">
+                                    <option value="0">Selecione sim ou não</option>
+                                    <option value="0">Não (0 pontos)</option>
+                                    <option value="5">Sim (5 pontos)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label for="dirigentes" class="form-label">Envolve dirigentes ou outras autoridades equivalentes?</label>
+                                <select id="dirigentes" name="dirigentes" class="form-select">
+                                    <option value="0">Selecione sim ou não</option>
+                                    <option value="0">Não (0 pontos)</option>
+                                    <option value="5">Sim (5 pontos)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label for="tema_complexo" class="form-label">Tema complexo, jurisprudência/doutrina não consolidadas ou com possibilidade de interpretações diferentes?</label>
+                                <select id="tema_complexo" name="tema_complexo" class="form-select">
+                                    <option value="0">Selecione sim ou não</option>
+                                    <option value="0">Não (0 pontos)</option>
+                                    <option value="7">Sim (7 pontos)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label for="crime_ilicito" class="form-label">O fato é simultaneamente crime e ilícito administrativo?</label>
+                                <select id="crime_ilicito" name="crime_ilicito" class="form-select">
+                                    <option value="0">Selecione sim ou não</option>
+                                    <option value="0">Não (0 pontos)</option>
+                                    <option value="7">Sim (7 pontos)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label for="gravidade" class="form-label">Gravidade / Reprovabilidade</label>
+                                <select id="gravidade" name="gravidade" class="form-select">
+                                    <option value="0">Selecione a gradação</option>
+                                    <option value="0">Baixa (0 pontos)</option>
+                                    <option value="1">Média (1 ponto)</option>
+                                    <option value="3">Alta (3 pontos)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botão Calcular -->
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="button" class="btn btn-primary btn-lg" onclick="calcularPontuacao()">
+                            Calcular
+                        </button>
+                    </div>
+                </form>
+            </main>
+
+            <!-- Resultado -->
+            <section id="resultado" class="mt-4 p-4 bg-white rounded-3 shadow-sm">
+                <h2 class="text-dark mb-3">Resultado</h2>
+                <div class="row text-center">
+                    <div class="col-md-6">
+                        <p class="text-muted mb-2">Pontuação Total</p>
+                        <p class="fs-3 fw-bold text-primary" id="pontuacaoTotal">0</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="text-muted mb-2">Classificação</p>
+                        <p class="fs-3 fw-bold" id="classificacao">-</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <footer class="text-center py-3">
+        <p class="text-muted mb-0">&copy; 2025 Calculadora de Complexidade. 
+            Todos os direitos reservados.</p>
+        <p class="text-muted mb-0"> Paula Fernanda Pereira de Araújo e Alves 12/2025</p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
